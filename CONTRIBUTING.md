@@ -27,15 +27,14 @@ $ pnpm test
 
 ### Running tests
 
-Tests are run with [Vitest](https://vitest.dev/). `pnpm test` runs the whole suite once: the package tests (`packages/*/__tests__`, `packages/babel-plugin-redux-saga/test` and `packages/unplugin/test`) and the example tests (`examples/*/test`). Some useful variations:
+Tests are run with [Vitest](https://vitest.dev/). `pnpm test` runs the whole suite once: the package tests (`packages/*/__tests__`, `packages/babel-plugin-redux-saga/test` and `packages/unplugin/test`), the example tests (`examples/*/test`) and the type tests of `core` and `testing-utils` (`packages/*/types/*.test-d.ts`, which are type-checked but never executed). Some useful variations:
 
 ```
 $ pnpm test packages/core            # only run test files matching a path
 $ pnpm test --project examples       # only run one of the projects defined in vitest.config.mjs
+$ pnpm test:types                    # only run the type tests
 $ pnpm vitest                        # watch mode
 ```
-
-Type tests are run separately with `pnpm test:types`.
 
 ### Using branches
 

@@ -9,7 +9,7 @@
     "format": "prettier --write \"{packages,website,examples}/**/*.{js,jsx}\"",
     "lint": "eslint packages/*/src packages/*/test",
     "test": "vitest run",
-    "test:types": "pnpm --filter @redux-saga/core run test:types && pnpm --filter @redux-saga/testing-utils run test:types && pnpm --filter @redux-saga/unplugin run test:types",
+    "test:types": "vitest run --project 'types:*' && pnpm --filter @redux-saga/unplugin run test:types",
     "build": "preconstruct build && node ./scripts/combine-umd-builds.js",
     "clean:size": "rimraf node_modules",
     "counter": "pnpm --dir examples/counter run start",

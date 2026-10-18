@@ -1,12 +1,13 @@
 import { SagaIterator, Task, runSaga, END, MulticastChannel } from 'redux-saga'
 import { StrictEffect } from 'redux-saga/effects'
+import { test } from 'vitest'
 
 declare const stdChannel: MulticastChannel<any>
 declare const promise: Promise<any>
 declare const effect: StrictEffect
 declare const iterator: Iterator<any>
 
-function testRunSaga() {
+test('runSaga', () => {
   const task0: Task = runSaga<{ foo: string }, { baz: boolean }, () => SagaIterator>(
     {
       context: { a: 42 },
@@ -92,4 +93,4 @@ function testRunSaga() {
 
   // @ts-expect-error
   runSaga({ context: 42 }, function* saga(): SagaIterator {})
-}
+})

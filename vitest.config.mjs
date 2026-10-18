@@ -13,9 +13,28 @@ const ssr = {
   },
 }
 
+// Type tests are type-checked only, never executed. Each package keeps its own tsconfig,
+// which resolves `redux-saga` through package exports like a consumer would.
+function typecheckProject(pkg) {
+  return {
+    test: {
+      name: `types:${pkg}`,
+      root: `packages/${pkg}/types`,
+      typecheck: {
+        enabled: true,
+        only: true,
+        include: ['**/*.test-d.ts'],
+        tsconfig: './tsconfig.json',
+      },
+    },
+  }
+}
+
 export default defineConfig({
   test: {
     projects: [
+      typecheckProject('core'),
+      typecheckProject('testing-utils'),
       {
         ssr,
         test: {

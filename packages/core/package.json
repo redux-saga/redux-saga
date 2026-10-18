@@ -46,9 +46,6 @@
       "default": "./src/resolved-conditions/production.js"
     }
   },
-  "scripts": {
-    "test:types": "tsc -p types/tsconfig.json --noEmit"
-  },
   "repository": "https://github.com/redux-saga/redux-saga/tree/main/packages/core",
   "keywords": [
     "javascript",

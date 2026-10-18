@@ -2,8 +2,9 @@ import {
   buffers, Buffer, channel, Channel, EventChannel, MulticastChannel, END,
   eventChannel, multicastChannel, stdChannel,
 } from "redux-saga";
+import { test } from 'vitest'
 
-function testBuffers() {
+test('buffers', () => {
   const b1: Buffer<{foo: string}> = buffers.none<{foo: string}>();
 
   const b2: Buffer<{foo: string}> = buffers.dropping<{foo: string}>();
@@ -35,9 +36,9 @@ function testBuffers() {
 
   if (buffer.flush)
     buffer.flush();
-}
+})
 
-function testChannel() {
+test('channel', () => {
   const c1: Channel<{foo: string}> = channel<{foo: string}>();
   const c2: Channel<{foo: string}> = channel(buffers.none<{foo: string}>());
 
@@ -77,9 +78,10 @@ function testChannel() {
   channel().put(42);
   channel().put('test');
   channel().put(true);
-}
+})
 
-function testEventChannel(secs: number) {
+test('eventChannel', () => {
+  let secs: number = 0
   const subscribe = (emitter: (input: number | END) => void) => {
     const iv = setInterval(() => {
       secs -= 1
@@ -134,9 +136,9 @@ function testEventChannel(secs: number) {
     emit()
     return () => {}
   })
-}
+})
 
-function testMulticastChannel() {
+test('multicastChannel', () => {
   const c1: MulticastChannel<{foo: string}> = multicastChannel<{foo: string}>();
   const c2: MulticastChannel<{foo: string}> = stdChannel<{foo: string}>();
   // @ts-expect-error
@@ -161,4 +163,4 @@ function testMulticastChannel() {
   c1.flush((messages: Array<{foo: string}> | END) => {});
 
   c1.close();
-}
+})

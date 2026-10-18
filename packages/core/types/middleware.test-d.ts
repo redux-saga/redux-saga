@@ -1,23 +1,24 @@
 import createSagaMiddleware, { createSagaMiddleware as namedCreateSagaMiddleware, SagaIterator, SagaMiddleware } from 'redux-saga'
 import { StrictEffect } from 'redux-saga/effects'
 import { applyMiddleware } from 'redux'
+import { test } from 'vitest'
 
-function testApplyMiddleware() {
+test('applyMiddleware', () => {
   const middleware = createSagaMiddleware()
 
   const enhancer = applyMiddleware(middleware)
-}
+})
 
-function testNamedExport() {
+test('named export', () => {
   const middleware: SagaMiddleware<{ a: string }> = namedCreateSagaMiddleware({ context: { a: 'a' } })
 
   const enhancer = applyMiddleware(middleware)
-}
+})
 
 declare const effect: StrictEffect
 declare const promise: Promise<any>
 
-function testRun() {
+test('run', () => {
   const middleware = createSagaMiddleware()
 
   middleware.run(function* saga(): SagaIterator {})
@@ -45,9 +46,9 @@ function testRun() {
   middleware.run(function* saga() {
     yield promise
   })
-}
+})
 
-function testOptions() {
+test('options', () => {
   const emptyOptions = createSagaMiddleware({})
 
   const withOptions = createSagaMiddleware({
@@ -82,9 +83,9 @@ function testOptions() {
       actionDispatched() {},
     },
   })
-}
+})
 
-function testContext() {
+test('context', () => {
   interface Context {
     a: string
     b: number
@@ -113,4 +114,4 @@ function testContext() {
   task.setContext<Context>({ a: '' })
   // @ts-expect-error
   task.setContext<Context>({ c: '' })
-}
+})

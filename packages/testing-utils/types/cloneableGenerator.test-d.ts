@@ -1,8 +1,9 @@
 import { SagaIterator } from 'redux-saga';
 import { put } from 'redux-saga/effects';
 import { cloneableGenerator } from '@redux-saga/testing-utils';
+import { test } from 'vitest'
 
-function testCloneableGenerator() {
+test('cloneableGenerator', () => {
   function* testSaga(): SagaIterator {
     yield put({type: 'my-action'});
   }
@@ -12,17 +13,19 @@ function testCloneableGenerator() {
 
   const clone = cloneableGen.clone();
   const cloneVal = clone.next().value;
-}
+})
 
-function* testYieldStarCloneableGenerator(): SagaIterator {
+test('yield* cloneableGenerator', () => {
   function* testSaga(): SagaIterator {
     yield put({type: 'my-action'});
   }
 
-  yield* cloneableGenerator(testSaga)();
-}
+  function* saga(): SagaIterator {
+    yield* cloneableGenerator(testSaga)();
+  }
+})
 
-function testCloneableGenerator1() {
+test('cloneableGenerator1', () => {
   function* testSaga(n1: number): SagaIterator {
     yield put({type: 'my-action'});
   }
@@ -34,16 +37,16 @@ function testCloneableGenerator1() {
   cloneableGenerator(testSaga)('foo');
 
   cloneableGenerator(testSaga)(1);
-}
+})
 
-function testCloneableGenerator2() {
+test('cloneableGenerator2', () => {
   function* testSaga(n1: number, n2: number): SagaIterator {
     yield put({type: 'my-action'});
   }
   cloneableGenerator(testSaga)(1, 2);
-}
+})
 
-function testCloneableGenerator3() {
+test('cloneableGenerator3', () => {
   function* testSaga(n1: number, n2: number, n3: number): SagaIterator {
     yield put({type: 'my-action'});
   }
@@ -52,9 +55,9 @@ function testCloneableGenerator3() {
   cloneableGenerator(testSaga)(1, 2);
 
   cloneableGenerator(testSaga)(1, 2, 3);
-}
+})
 
-function testCloneableGenerator4() {
+test('cloneableGenerator4', () => {
   function* testSaga(
     n1: number,
     n2: number,
@@ -64,9 +67,9 @@ function testCloneableGenerator4() {
     yield put({type: 'my-action'});
   }
   cloneableGenerator(testSaga)(1, 2, 3, 4);
-}
+})
 
-function testCloneableGenerator5() {
+test('cloneableGenerator5', () => {
   function* testSaga(
     n1: number,
     n2: number,
@@ -77,9 +80,9 @@ function testCloneableGenerator5() {
     yield put({type: 'my-action'});
   }
   cloneableGenerator(testSaga)(1, 2, 3, 4, 5);
-}
+})
 
-function testCloneableGenerator6() {
+test('cloneableGenerator6', () => {
   function* testSaga(
     n1: number,
     n2: number,
@@ -91,9 +94,9 @@ function testCloneableGenerator6() {
     yield put({type: 'my-action'});
   }
   cloneableGenerator(testSaga)(1, 2, 3, 4, 5, 6);
-}
+})
 
-function testCloneableGenerator6Rest() {
+test('cloneableGenerator6Rest', () => {
   function* testSaga(
     n1: number,
     n2: number,
@@ -106,4 +109,4 @@ function testCloneableGenerator6Rest() {
     yield put({type: 'my-action'});
   }
   cloneableGenerator(testSaga)(1, 2, 3, 4, 5, 6, 7);
-}
+})
