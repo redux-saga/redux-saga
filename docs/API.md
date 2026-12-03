@@ -1233,7 +1233,7 @@ Provides some common buffers
 ### `cloneableGenerator(generatorFunc)`
 
 Takes a generator function (function*) and returns a generator function.
-All generators instanciated from this function will be cloneable.
+All generators instantiated from this function will be cloneable.
 For testing purpose only.
 
 #### Example
