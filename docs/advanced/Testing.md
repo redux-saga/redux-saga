@@ -336,7 +336,7 @@ const collectEffects = createSagaTestEngine(['SELECT', 'CALL', 'PUT']);
 const actualEffects = collectEffects(mySaga, [ [myEffect(arg), value], ... ], argsToMySaga);
 ```
 
-The value of `actualEffects` is an array containing elements equal to the yielded values from all _collected_ effects, in order of occurence.
+The value of `actualEffects` is an array containing elements equal to the yielded values from all _collected_ effects, in order of occurrence.
 
 ```javascript
 import createSagaTestEngine from 'redux-saga-test-engine'
@@ -365,7 +365,7 @@ test('testing with redux-saga-test-engine', () => {
 
 A final library to consider for integration testing. this library provides a `sagaTester` class, to which you instantiate with your store's initial state and your reducer.
 
-To test your saga, the `sagaTester` instance `start()` method with your saga and its argument(s). This runs your saga to its end. Then you may assert that effects occured, actions were dispatched and the state was updated as expected.
+To test your saga, the `sagaTester` instance `start()` method with your saga and its argument(s). This runs your saga to its end. Then you may assert that effects occurred, actions were dispatched and the state was updated as expected.
 
 ```javascript
 import SagaTester from 'redux-saga-tester';
