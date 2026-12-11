@@ -239,7 +239,7 @@ test('saga cancellation: join effect (joining from a different task)', () => {
     'joiner2 cancelled',
   ]
   return task.toPromise().then(() => {
-    // cancelled task must cancel foreing joiners
+    // cancelled task must cancel foreign joiners
     expect(actual).toEqual(expected)
   })
 })
