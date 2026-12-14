@@ -1,5 +1,5 @@
-var SourceMapConsumer = require('source-map').SourceMapConsumer
-var pathFS = require('path')
+import { SourceMapConsumer } from 'source-map'
+import { relative } from 'path'
 
 var symbolName = '@@redux-saga/LOCATION'
 
@@ -15,14 +15,14 @@ function getFilename(fileOptions, useAbsolutePath) {
   }
   // babel v7 defines cwd. for v6 use fallback
   const cwd = fileOptions.cwd || fileOptions.sourceRoot || process.cwd()
-  return pathFS.relative(cwd, fileOptions.filename).replace(/\\/g, '/')
+  return relative(cwd, fileOptions.filename).replace(/\\/g, '/')
 }
 
 function isSaga(path) {
   return path.node.generator
 }
 
-module.exports = function (babel) {
+export default function (babel) {
   var { types: t, template } = babel
   var sourceMap = null
   var alreadyVisited = new WeakSet()
