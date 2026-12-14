@@ -124,3 +124,20 @@ After adding the plugin the same output looks like
 Note: [It works for testing as well](https://github.com/redux-saga/redux-saga/blob/main/examples/error-demo/test/sagas.js), just make sure you (or your runner) run saga via `sagaMiddleware`.
 
 ![saga-error-stack-node.png](./assets/saga-error-stack-node.png)
+
+### TypeScript can't find the exports of `redux-saga/effects` with pnpm
+
+With pnpm, TypeScript can report errors like these:
+
+```
+error TS2307: Cannot find module '@redux-saga/core/effects' or its corresponding type declarations.
+error TS2305: Module '"redux-saga/effects"' has no exported member 'put'.
+```
+
+Check whether `preserveSymlinks` is set to `true` in your `tsconfig.json`. The type declarations of `redux-saga` re-export from `@redux-saga/core`, which pnpm installs next to `redux-saga` inside `node_modules/.pnpm`, not at the top of your `node_modules`. With `preserveSymlinks`, TypeScript resolves `@redux-saga/core` from the symlinked path of `redux-saga`, so it can't find it.
+
+Remove `preserveSymlinks` from your `tsconfig.json`, as [the pnpm docs recommend](https://pnpm.io/typescript#do-not-preserve-symlinks). If you need to keep it, hoist the `@redux-saga` packages to the top of `node_modules` in your `.npmrc` and reinstall:
+
+```
+public-hoist-pattern[]=@redux-saga/*
+```
