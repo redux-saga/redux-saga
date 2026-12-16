@@ -73,7 +73,7 @@
     "rollup-plugin-node-resolve": "^4.0.0",
     "rollup-plugin-replace": "^1.1.1",
     "typescript": "^6.0.3",
-    "vite": "^8.3.4",
+    "vite": "^8.3.7",
     "vitest": "^5.0.3"
   },
   "preconstruct": {

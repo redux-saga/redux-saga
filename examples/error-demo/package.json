@@ -18,6 +18,6 @@
     "@redux-saga/unplugin": "workspace:^",
     "@vitejs/plugin-react": "^6.0.0",
     "redux": "^5.0.1",
-    "vite": "^8.0.0"
+    "vite": "^8.3.7"
   }
 }
