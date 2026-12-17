@@ -92,7 +92,7 @@ function resolveEffect(effectId, result) {
     effect.status = RESOLVED
     effect.result = result
     if (isRaceEffect(effect.effect)) {
-      setRaceWinner(effectId, result)
+      setRaceWinner(effectId)
     }
   }
 }
@@ -103,7 +103,7 @@ function rejectEffect(effectId, error) {
   effect.status = REJECTED
   effect.error = error
   if (isRaceEffect(effect.effect)) {
-    setRaceWinner(effectId, error)
+    setRaceWinner(effectId)
   }
 }
 
@@ -113,11 +113,14 @@ function cancelEffect(effectId) {
   effect.status = CANCELLED
 }
 
-function setRaceWinner(raceEffectId, result) {
-  const winnerLabel = Object.keys(result)[0]
+// The race settles through its first child to settle, and cancels the other children before
+// that. So the winner is the child that wasn't cancelled. The race's result can't name it: an
+// array race resolves to an array with every index present (`[undefined, result]`), and a
+// rejected race only carries the error.
+function setRaceWinner(raceEffectId) {
   for (const childId of manager.getChildIds(raceEffectId)) {
     const childEffect = manager.get(childId)
-    if (childEffect.label === winnerLabel) {
+    if (childEffect.status !== CANCELLED) {
       childEffect.winner = true
     }
   }
