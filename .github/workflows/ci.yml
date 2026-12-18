@@ -63,7 +63,26 @@ jobs:
         run: pnpm run test:types
 
       - name: Test
-        run: pnpm run test
+        id: vitest
+        run: >-
+          pnpm run test --reporter=default --reporter=github-actions
+          --reporter=json --outputFile=vitest-results.json
+
+      - name: Check for failed tests
+        id: failures
+        if: failure() && steps.vitest.outcome == 'failure'
+        run: |
+          if [[ -f vitest-results.json ]] && jq -e '.numFailedTests > 0' vitest-results.json > /dev/null; then
+            echo "report=vitest-results.json" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Summarize failed tests
+        if: failure() && steps.failures.outputs.report != ''
+        continue-on-error: true
+        uses: Mattbusel/throng/actions/test-summary@69e2d5cf2851b01e128ba7d803cd875d8e492606
+        with:
+          report: ${{ steps.failures.outputs.report }}
+          token: ''
 
   docs:
     name: Build docs
