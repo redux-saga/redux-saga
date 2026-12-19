@@ -42,6 +42,18 @@ test('Unbuffered channel', () => {
 
   expect(actual).toEqual([END])
 })
+
+test('flushing an unbuffered channel leaves pending takes intact', () => {
+  const chan = channel(buffers.none())
+  const received = []
+  chan.put('dropped')
+  chan.take((item) => received.push(item))
+  chan.flush((items) => received.push(items))
+  chan.put('delivered')
+
+  expect(received).toEqual([[], 'delivered'])
+})
+
 test('buffered channel', () => {
   const buffer = []
   const spyBuffer = {
