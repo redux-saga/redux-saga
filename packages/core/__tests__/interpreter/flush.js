@@ -1,6 +1,6 @@
 import { test, expect } from 'vitest'
 import { createStore, applyMiddleware } from 'redux'
-import sagaMiddleware, { channel, END } from '../../src'
+import sagaMiddleware, { channel, END, eventChannel, runSaga } from '../../src'
 import * as io from '../../src/effects'
 test('saga flush handling', () => {
   let actual = []
@@ -27,4 +27,16 @@ test('saga flush handling', () => {
     // saga must handle generator flushes
     expect(actual).toEqual(expected)
   })
+})
+
+test('flushing a default event channel returns an empty array until closed', async () => {
+  const chan = eventChannel(() => () => {})
+
+  function* saga() {
+    const open = yield io.flush(chan)
+    chan.close()
+    return [open, yield io.flush(chan)]
+  }
+
+  await expect(runSaga({}, saga).toPromise()).resolves.toEqual([[], END])
 })
